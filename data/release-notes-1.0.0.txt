@@ -1,0 +1,123 @@
+<en-US>
+First release. Welcome to Human Score!
+</en-US>
+<en-GB>
+First release. Welcome to Human Score!
+</en-GB>
+<en-AU>
+First release. Welcome to Human Score!
+</en-AU>
+<en-CA>
+First release. Welcome to Human Score!
+</en-CA>
+<ar>
+الإصدار الأول. أهلًا بك في Human Score!
+</ar>
+<ca>
+Primera versió. Et donem la benvinguda a Human Score!
+</ca>
+<cs-CZ>
+První verze. Vítej v Human Score!
+</cs-CZ>
+<da-DK>
+Første udgivelse. Velkommen til Human Score!
+</da-DK>
+<de-DE>
+Erste Version. Willkommen bei Human Score!
+</de-DE>
+<el-GR>
+Πρώτη κυκλοφορία. Καλωσήρθες στο Human Score!
+</el-GR>
+<es-ES>
+Primera versión. ¡Bienvenido a Human Score!
+</es-ES>
+<es-419>
+Primera versión. ¡Te damos la bienvenida a Human Score!
+</es-419>
+<fi-FI>
+Ensimmäinen julkaisu. Tervetuloa Human Scoreen!
+</fi-FI>
+<fr-FR>
+Première version. Bienvenue dans Human Score !
+</fr-FR>
+<fr-CA>
+Première version. Bienvenue dans Human Score !
+</fr-CA>
+<iw-IL>
+הגרסה הראשונה. ברוכים הבאים ל-Human Score!
+</iw-IL>
+<hi-IN>
+पहली रिलीज़। Human Score में आपका स्वागत है!
+</hi-IN>
+<hr>
+Prvo izdanje. Dobro došao u Human Score!
+</hr>
+<hu-HU>
+Első kiadás. Üdv a Human Score-ban!
+</hu-HU>
+<id>
+Rilis pertama. Selamat datang di Human Score!
+</id>
+<it-IT>
+Prima versione. Benvenuto in Human Score!
+</it-IT>
+<ja-JP>
+初回リリース。Human Scoreへようこそ！
+</ja-JP>
+<ko-KR>
+첫 번째 릴리스. Human Score에 오신 것을 환영합니다!
+</ko-KR>
+<ms>
+Keluaran pertama. Selamat datang ke Human Score!
+</ms>
+<ms-MY>
+Keluaran pertama. Selamat datang ke Human Score!
+</ms-MY>
+<nl-NL>
+Eerste release. Welkom bij Human Score!
+</nl-NL>
+<no-NO>
+Første utgivelse. Velkommen til Human Score!
+</no-NO>
+<pl-PL>
+Pierwsza wersja. Witaj w Human Score!
+</pl-PL>
+<pt-BR>
+Primeira versão. Bem-vindo ao Human Score!
+</pt-BR>
+<pt-PT>
+Primeira versão. Bem-vindo ao Human Score!
+</pt-PT>
+<ro>
+Prima versiune. Bun venit în Human Score!
+</ro>
+<ru-RU>
+Первый релиз. Добро пожаловать в Human Score!
+</ru-RU>
+<sk>
+Prvá verzia. Vitaj v Human Score!
+</sk>
+<sv-SE>
+Första versionen. Välkommen till Human Score!
+</sv-SE>
+<th>
+รุ่นแรก ยินดีต้อนรับสู่ Human Score!
+</th>
+<tr-TR>
+İlk sürüm. Human Score'a hoş geldin!
+</tr-TR>
+<uk>
+Перший реліз. Ласкаво просимо до Human Score!
+</uk>
+<vi>
+Bản phát hành đầu tiên. Chào mừng đến với Human Score!
+</vi>
+<zh-CN>
+首个版本。欢迎来到 Human Score!
+</zh-CN>
+<zh-TW>
+首個版本。歡迎來到 Human Score!
+</zh-TW>
+<zh-HK>
+首個版本。歡迎來到 Human Score!
+</zh-HK>
