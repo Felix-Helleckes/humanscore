@@ -32,16 +32,16 @@ RANK_RANGES = ["0–299", "300–449", "450–599", "600–749", "750–879", "8
 # Only English and German have hand-written FAQs.
 FAQ = {
     "en": ("FAQ", [
-        ("Is Brain Jog free?", "Yes. No account, no ads, no in-app purchases."),
+        ("Is Brain Jog free?", "Yes. The free version shows a few ads (never during a test). A one-time purchase, Brain Jog Pro, removes them and lifts the practice limit. No subscription, no account."),
         ("Does everyone get the same test?", "Yes. A new daily test unlocks at midnight and it is identical for every player, so your score is directly comparable with your friends'."),
         ("What is a good reaction time?", "Most people tap in 220–300 ms. Under 200 ms is exceptional; Brain Jog gives full points at 180 ms."),
-        ("Do you collect my data?", "No personal data. Your results stay on your device; only your anonymous daily total is sent so the app can show how many players you beat today. No tracking, no analytics."),
+        ("Do you collect my data?", "Your results stay on your device; only your anonymous daily total is sent for the daily comparison. The free version shows ads from Google AdMob, with your consent where required; Pro has no ads. See the privacy policy for details."),
     ]),
     "de": ("Häufige Fragen", [
-        ("Ist Brain Jog kostenlos?", "Ja. Kein Konto, keine Werbung, keine In-App-Käufe."),
+        ("Ist Brain Jog kostenlos?", "Ja. Die Gratis-Version zeigt etwas Werbung (nie während eines Tests). Der Einmalkauf Brain Jog Pro entfernt sie und hebt das Übungslimit auf. Kein Abo, kein Konto."),
         ("Bekommen alle denselben Test?", "Ja. Um Mitternacht startet ein neuer Tagestest, identisch für alle – dein Score ist direkt mit deinen Freunden vergleichbar."),
         ("Was ist eine gute Reaktionszeit?", "Die meisten Menschen tippen nach 220–300 ms. Unter 200 ms ist außergewöhnlich; volle Punkte gibt es bei 180 ms."),
-        ("Sammelt ihr meine Daten?", "Keine personenbezogenen Daten. Deine Ergebnisse bleiben auf deinem Gerät; nur dein anonymer Tageswert wird gesendet, damit die App zeigen kann, wie viele Spieler du heute schlägst. Kein Tracking, keine Analyse."),
+        ("Sammelt ihr meine Daten?", "Deine Ergebnisse bleiben auf deinem Gerät; nur dein anonymer Tageswert wird für den Tagesvergleich gesendet. Die Gratis-Version zeigt Werbung von Google AdMob, mit deiner Einwilligung, wo nötig; Pro ist werbefrei. Details in der Datenschutzerklärung."),
     ]),
 }
 LEGAL = {"en": ("Privacy policy", "Support", "Legal notice"), "de": ("Datenschutz", "Support", "Impressum")}
@@ -98,7 +98,7 @@ def page(code):
         for s in ("home", "result", "eye"))
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Brain Jog",
           "operatingSystem": "iOS, Android", "applicationCategory": "GameApplication", "inLanguage": bcp,
-          "description": desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+          "description": desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "contentRating": "Contains ads, in-app purchases",
           "url": SITE + here, "image": SITE + "img/og.png"}
     ld_faq = ""
     if faq:
