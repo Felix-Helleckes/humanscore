@@ -15,7 +15,7 @@ T = {
   qa=[("Is Human Score free?","Yes. No ads, no account, no in-app purchases."),
       ("Does everyone get the same test?","Yes. A new daily test unlocks at midnight and it is identical for every player, so your score is directly comparable with your friends'."),
       ("What is a good reaction time?","Most people tap in 220–300 ms. Under 200 ms is exceptional; Human Score gives full points at 180 ms."),
-      ("Do you collect my data?","No. Scores are stored only on your device. There is no tracking and no analytics.")],
+      ("Do you collect my data?","No personal data. Your results stay on your device; only your anonymous daily total is sent so the app can show how many players you beat today. No tracking, no analytics.")],
   privacy="Privacy policy", support="Support", imprint="Legal notice", lang="Deutsch", langhref="de/", prefix=""),
  "de": dict(
   title="Human Score – Täglicher Hirntest: Reaktion, Gedächtnis & Farbsehen",
@@ -28,7 +28,7 @@ T = {
   qa=[("Ist Human Score kostenlos?","Ja. Keine Werbung, kein Konto, keine In-App-Käufe."),
       ("Bekommen alle denselben Test?","Ja. Um Mitternacht startet ein neuer Tagestest, identisch für alle – dein Score ist direkt mit deinen Freunden vergleichbar."),
       ("Was ist eine gute Reaktionszeit?","Die meisten Menschen tippen nach 220–300 ms. Unter 200 ms ist außergewöhnlich; volle Punkte gibt es bei 180 ms."),
-      ("Sammelt ihr meine Daten?","Nein. Scores werden nur auf deinem Gerät gespeichert. Kein Tracking, keine Analyse.")],
+      ("Sammelt ihr meine Daten?","Keine personenbezogenen Daten. Deine Ergebnisse bleiben auf deinem Gerät; nur dein anonymer Tageswert wird gesendet, damit die App zeigen kann, wie viele Spieler du heute schlägst. Kein Tracking, keine Analyse.")],
   privacy="Datenschutz", support="Support", imprint="Impressum", lang="English", langhref="../", prefix="../"),
 }
 
