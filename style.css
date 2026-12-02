@@ -1,43 +1,44 @@
-:root{--bg:#0A0A12;--panel:#151522;--text:#F2F4FF;--dim:rgba(242,244,255,.7);--faint:rgba(242,244,255,.45);
---y:#FFD23F;--b:#3FA7FF;--p:#FF5E8A;--g:#4BE3A0;--v:#B57BFF;--line:rgba(255,255,255,.08)}
+:root{--paper:#F3F0E8;--ink:#141414;--signal:#FF5A1F;--muted:#7A766D;--tile:#E3DFD4;--rule:rgba(20,20,20,.15)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(900px 500px at 50% -150px,rgba(181,123,255,.18),transparent 70%),var(--bg);color:var(--text);
-font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--b);text-underline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:17px/1.6 -apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+nav.top{border-bottom:3px solid var(--ink)}
 nav.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:900;letter-spacing:.04em}
-.brand img{width:34px;height:34px;border-radius:9px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:900;letter-spacing:.12em;font-size:15px}
+.brand img{width:34px;height:34px;border-radius:8px;border:1px solid var(--rule)}
 .spacer{flex:1}
-nav.top a.l{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px}
-.hero{text-align:center;padding:56px 0 24px}
-.logo{font-size:clamp(56px,13vw,112px);line-height:.92;font-weight:900;letter-spacing:-.02em;margin:0;
-background:linear-gradient(90deg,var(--y),var(--p),var(--v),var(--b),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{font-size:clamp(19px,3.2vw,24px);color:var(--dim);margin:18px 0 6px}
-.sub{color:var(--faint);margin:0 0 28px}
-.badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.badge{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;text-decoration:none;border-radius:14px;padding:12px 20px;font-weight:800}
-.badge small{display:block;font-weight:600;font-size:11px;line-height:1;opacity:.7}
-.badge span{line-height:1.1;text-align:left}
-.shots{display:flex;gap:16px;justify-content:center;margin:40px 0;overflow-x:auto;padding-bottom:8px}
-.shots img{width:220px;border-radius:28px;border:1px solid var(--line);flex:none}
-.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0 8px}
-.test{background:var(--panel);border-radius:20px;padding:18px}
-.test b{display:block;font-size:19px;margin:6px 0 2px}
-.test p{margin:0;color:var(--dim);font-size:15px}
-.ico{font-size:28px}
-h2{font-size:28px;margin:56px 0 12px}
-.ranks{display:flex;flex-wrap:wrap;gap:8px}
-.rank{background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:700}
-details{background:var(--panel);border-radius:16px;padding:14px 18px;margin:10px 0}
-summary{cursor:pointer;font-weight:700}
-details p{color:var(--dim);margin:10px 0 2px}
-footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;color:var(--faint);font-size:14px}
-footer a{color:var(--dim);margin-right:16px}
-.doc h1{font-size:clamp(30px,6vw,42px);margin:36px 0 8px}
-.doc h2{font-size:21px;margin:32px 0 8px}
-.doc p,.doc li{color:var(--dim)}
-.card{background:var(--panel);border-radius:24px;padding:28px;text-align:center;margin:40px auto;max-width:520px}
-.big{font-size:96px;font-weight:900;line-height:1;margin:8px 0}
+nav.top a.l{color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hero{padding:56px 0 28px}
+.logo{font-size:clamp(72px,17vw,168px);line-height:.84;font-weight:900;letter-spacing:-.045em;margin:0}
+.logo b{color:var(--signal)}
+.tag{font-size:clamp(20px,3.4vw,26px);font-weight:700;margin:26px 0 4px}
+.sub{color:var(--muted);margin:0 0 28px}
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:4px;padding:12px 22px;font-weight:800;letter-spacing:.04em}
+.badge small{display:block;font-weight:600;font-size:11px;line-height:1;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+.badge span{line-height:1.15;text-align:left}
+.shots{display:flex;gap:16px;margin:44px 0;overflow-x:auto;padding-bottom:8px}
+.shots img{width:220px;border-radius:26px;border:4px solid var(--ink);flex:none}
+.tests{border-top:3px solid var(--ink);box-shadow:0 -6px 0 -4px var(--ink);margin:24px 0 8px}
+.test{display:grid;grid-template-columns:52px 1fr;column-gap:8px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.test .n{grid-row:span 2;color:var(--signal);font-weight:800;letter-spacing:.14em;font-size:14px;padding-top:3px}
+.test b{text-transform:uppercase;letter-spacing:.12em;font-size:15px}
+.test p{margin:0;color:var(--muted);font-size:15px}
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:56px 0 10px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.ranks{display:flex;flex-wrap:wrap;gap:0}
+.rank{font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:14px;padding:10px 18px 10px 0;margin-right:18px}
+.rank i{font-style:normal;color:var(--signal);margin-right:8px}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:800}
+details p{color:var(--muted);margin:10px 0 2px}
+footer{border-top:3px solid var(--ink);margin-top:64px;padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink);margin-right:18px;font-weight:700}
+.doc h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.03em;line-height:1;margin:40px 0 10px}
+.doc h2{font-size:13px;margin:36px 0 8px}
+.doc p,.doc li{color:#3a3833}
+.card{border:3px solid var(--ink);padding:28px;margin:40px auto;max-width:520px}
+.big{font-size:112px;font-weight:900;line-height:.9;letter-spacing:-.05em;margin:8px 0;font-variant-numeric:tabular-nums}
 .grid{font-size:32px;letter-spacing:4px}

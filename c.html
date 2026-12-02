@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0A0A12">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F3F0E8">
 <title>Can you beat my Brain Jog?</title><meta name="description" content="Your friend challenged you to today's Brain Jog: 5 tests, 60 seconds, one score.">
 <meta property="og:title" content="Can you beat my Brain Jog?"><meta property="og:description" content="5 tests. 60 seconds. One score. Same test for everyone today."><meta property="og:image" content="https://felix-helleckes.github.io/humanscore/img/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png"><link rel="stylesheet" href="style.css"></head><body>
 <nav class="top"><div class="wrap"><a class="brand" href="./"><img src="img/icon-512.png" alt="">BRAIN JOG</a></div></nav>
 <main class="wrap"><div class="card">
-<p id="head" class="sub" style="margin:0"></p><div id="score" class="big"></div><div id="rank" style="font-weight:800;font-size:22px"></div>
+<p id="head" class="sub" style="margin:0"></p><div id="score" class="big"></div><div><span id="rank" style="display:inline-block;background:#141414;color:#F3F0E8;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:15px;padding:5px 10px"></span></div>
 <p id="grid" class="grid"></p><p id="cta" class="tag"></p>
 <div class="badges"><a class="badge" data-store="ios" href="#"><span><small>Download on the</small>App Store</span></a><a class="badge" data-store="android" href="#"><span><small>Get it on</small>Google Play</span></a></div>
 </div></main>
@@ -12,13 +12,13 @@
 (function(){
   var q=new URLSearchParams(location.search), d=parseInt(q.get('d')||'0',10), s=Math.max(0,Math.min(1000,parseInt(q.get('s')||'0',10)));
   var de=(navigator.language||'').slice(0,2)==='de';
-  var ranks=[[300,'🤖 Bot'],[450,'🧍 NPC'],[600,de?'🙂 Mensch':'🙂 Human'],[750,de?'🎯 Scharf':'🎯 Sharp'],[880,de?'⚡ Überflieger':'⚡ Superhuman'],[1e9,de?'👑 Legende':'👑 Legend']];
+  var ranks=[[300,'Bot'],[450,'NPC'],[600,de?'Mensch':'Human'],[750,de?'Scharf':'Sharp'],[880,de?'Überflieger':'Superhuman'],[1e9,de?'Legende':'Legend']];
   var rank=ranks.find(function(r){return s<r[0]})[1];
-  var icons=['⚡','👁','⏱','🔢','🧠'], r=(q.get('r')||'').match(/🟩|🟨|🟧|🟥/gu)||[];
+  var r=(q.get('r')||'').match(/🟩|🟨|🟧|🟥/gu)||[];
   document.getElementById('head').textContent=d>0?(de?'Tagestest #':'Daily #')+d:(de?'Übungsrunde':'Practice round');
   document.getElementById('score').textContent=s;
   document.getElementById('rank').textContent=rank;
-  document.getElementById('grid').textContent=r.slice(0,5).map(function(x,i){return icons[i]+x}).join(' ');
+  document.getElementById('grid').textContent=r.slice(0,5).join('');
   document.getElementById('cta').textContent=de?'Dein Freund hat '+s+' Punkte. Schaffst du mehr?':'Your friend scored '+s+'. Can you beat it?';
   if(de){document.documentElement.lang='de';}
 })();
