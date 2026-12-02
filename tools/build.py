@@ -24,7 +24,7 @@ T = {
   dl="Laden im", gp="Jetzt bei", ranks="Ränge", faq="Häufige Fragen",
   tests=[("⚡","Reflex","Tippe, sobald der Bildschirm grün wird."),("👁","Auge","Finde die Kachel mit der leicht anderen Farbe."),
          ("⏱","Timing","Stoppe die Uhr auf die Sekunde genau. Blind."),("🔢","Schätzen","Wie viele Punkte hast du gerade gesehen?"),("🧠","Gedächtnis","Wiederhole die Reihenfolge der Kacheln.")],
-  rk=["🤖 Bot","🧍 NPC","🙂 Mensch","🎯 Scharf","⚡ Übermensch","👑 Legende"],
+  rk=["🤖 Bot","🧍 NPC","🙂 Mensch","🎯 Scharf","⚡ Überflieger","👑 Legende"],
   qa=[("Ist Human Score kostenlos?","Ja. Keine Werbung, kein Konto, keine In-App-Käufe."),
       ("Bekommen alle denselben Test?","Ja. Um Mitternacht startet ein neuer Tagestest, identisch für alle – dein Score ist direkt mit deinen Freunden vergleichbar."),
       ("Was ist eine gute Reaktionszeit?","Die meisten Menschen tippen nach 220–300 ms. Unter 200 ms ist außergewöhnlich; volle Punkte gibt es bei 180 ms."),

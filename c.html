@@ -12,7 +12,7 @@
 (function(){
   var q=new URLSearchParams(location.search), d=parseInt(q.get('d')||'0',10), s=Math.max(0,Math.min(1000,parseInt(q.get('s')||'0',10)));
   var de=(navigator.language||'').slice(0,2)==='de';
-  var ranks=[[300,'🤖 Bot'],[450,'🧍 NPC'],[600,de?'🙂 Mensch':'🙂 Human'],[750,de?'🎯 Scharf':'🎯 Sharp'],[880,de?'⚡ Übermensch':'⚡ Superhuman'],[1e9,de?'👑 Legende':'👑 Legend']];
+  var ranks=[[300,'🤖 Bot'],[450,'🧍 NPC'],[600,de?'🙂 Mensch':'🙂 Human'],[750,de?'🎯 Scharf':'🎯 Sharp'],[880,de?'⚡ Überflieger':'⚡ Superhuman'],[1e9,de?'👑 Legende':'👑 Legend']];
   var rank=ranks.find(function(r){return s<r[0]})[1];
   var icons=['⚡','👁','⏱','🔢','🧠'], r=(q.get('r')||'').match(/🟩|🟨|🟧|🟥/gu)||[];
   document.getElementById('head').textContent=d>0?(de?'Tagestest #':'Daily #')+d:(de?'Übungsrunde':'Practice round');
