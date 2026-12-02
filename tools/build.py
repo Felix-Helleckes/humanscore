@@ -1,73 +1,167 @@
-"""Generates the localized landing pages (index.html, de/index.html)."""
-import json, os
+"""Generates the localized landing pages: index.html (English) and
+<lang>/index.html for every app language. Texts come from the app's ARB
+files and the store listings in the private app repo (../human-score), so
+the site always says exactly what the app and the stores say.
+
+    python3 tools/build.py
+"""
+import html
+import json
+import os
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP = os.path.join(os.path.dirname(ROOT), "human-score")
 SITE = "https://felix-helleckes.github.io/humanscore/"
 
-T = {
- "en": dict(
-  title="Brain Jog – Daily Brain Test: Reflex, Memory & Color Vision",
-  desc="Brain Jog is a free 60-second daily brain test. 5 mini-tests (reaction time, color vision, timing, estimation, memory), one score from 0 to 1000. Beat your friends!",
-  tag="How human are you today?", sub="5 tests. 60 seconds. One score. Same test for everyone, every day.",
-  dl="Download on the", gp="Get it on", ranks="Ranks", faq="FAQ",
-  tests=[("Reflex","Tap the moment the screen turns green."),("Eye","Find the tile with a slightly different color."),
-         ("Timing","Stop the clock at exactly the right second. Blind."),("Estimate","How many dots did you just see?"),("Memory","Repeat the sequence of lit tiles.")],
-  rk=["Bot","NPC","Human","Sharp","Superhuman","Legend"],
-  qa=[("Is Brain Jog free?","Yes. No ads, no account, no in-app purchases."),
-      ("Does everyone get the same test?","Yes. A new daily test unlocks at midnight and it is identical for every player, so your score is directly comparable with your friends'."),
-      ("What is a good reaction time?","Most people tap in 220–300 ms. Under 200 ms is exceptional; Brain Jog gives full points at 180 ms."),
-      ("Do you collect my data?","No personal data. Your results stay on your device; only your anonymous daily total is sent so the app can show how many players you beat today. No tracking, no analytics.")],
-  privacy="Privacy policy", support="Support", imprint="Legal notice", lang="Deutsch", langhref="de/", prefix=""),
- "de": dict(
-  title="Brain Jog – Täglicher Hirntest: Reaktion, Gedächtnis & Farbsehen",
-  desc="Brain Jog ist ein kostenloser 60-Sekunden-Hirntest für jeden Tag. 5 Mini-Tests (Reaktionszeit, Farbsehen, Timing, Schätzen, Gedächtnis), ein Score von 0 bis 1000. Schlag deine Freunde!",
-  tag="Wie menschlich bist du heute?", sub="5 Tests. 60 Sekunden. Ein Score. Jeden Tag derselbe Test für alle.",
-  dl="Laden im", gp="Jetzt bei", ranks="Ränge", faq="Häufige Fragen",
-  tests=[("Reflex","Tippe, sobald der Bildschirm grün wird."),("Auge","Finde die Kachel mit der leicht anderen Farbe."),
-         ("Timing","Stoppe die Uhr auf die Sekunde genau. Blind."),("Schätzen","Wie viele Punkte hast du gerade gesehen?"),("Gedächtnis","Wiederhole die Reihenfolge der Kacheln.")],
-  rk=["Bot","NPC","Mensch","Scharf","Überflieger","Legende"],
-  qa=[("Ist Brain Jog kostenlos?","Ja. Keine Werbung, kein Konto, keine In-App-Käufe."),
-      ("Bekommen alle denselben Test?","Ja. Um Mitternacht startet ein neuer Tagestest, identisch für alle – dein Score ist direkt mit deinen Freunden vergleichbar."),
-      ("Was ist eine gute Reaktionszeit?","Die meisten Menschen tippen nach 220–300 ms. Unter 200 ms ist außergewöhnlich; volle Punkte gibt es bei 180 ms."),
-      ("Sammelt ihr meine Daten?","Keine personenbezogenen Daten. Deine Ergebnisse bleiben auf deinem Gerät; nur dein anonymer Tageswert wird gesendet, damit die App zeigen kann, wie viele Spieler du heute schlägst. Kein Tracking, keine Analyse.")],
-  privacy="Datenschutz", support="Support", imprint="Impressum", lang="English", langhref="../", prefix="../"),
+# app language code -> (BCP 47 for hreflang/html lang, native name)
+LANGS = {
+    "en": ("en", "English"), "de": ("de", "Deutsch"), "ar": ("ar", "العربية"), "ca": ("ca", "Català"),
+    "cs": ("cs", "Čeština"), "da": ("da", "Dansk"), "el": ("el", "Ελληνικά"), "es": ("es", "Español"),
+    "fi": ("fi", "Suomi"), "fr": ("fr", "Français"), "he": ("he", "עברית"), "hi": ("hi", "हिन्दी"),
+    "hr": ("hr", "Hrvatski"), "hu": ("hu", "Magyar"), "id": ("id", "Bahasa Indonesia"), "it": ("it", "Italiano"),
+    "ja": ("ja", "日本語"), "ko": ("ko", "한국어"), "ms": ("ms", "Bahasa Melayu"), "nb": ("nb", "Norsk"),
+    "nl": ("nl", "Nederlands"), "pl": ("pl", "Polski"), "pt": ("pt-BR", "Português (Brasil)"),
+    "pt_PT": ("pt-PT", "Português (Portugal)"), "ro": ("ro", "Română"), "ru": ("ru", "Русский"),
+    "sk": ("sk", "Slovenčina"), "sv": ("sv", "Svenska"), "th": ("th", "ไทย"), "tr": ("tr", "Türkçe"),
+    "uk": ("uk", "Українська"), "vi": ("vi", "Tiếng Việt"), "zh": ("zh-Hans", "简体中文"),
+    "zh_Hant": ("zh-Hant", "繁體中文"),
 }
+RTL = {"ar", "he"}
+RANK_RANGES = ["0–299", "300–449", "450–599", "600–749", "750–879", "880–1000"]
 
-def page(lang):
-    t = T[lang]; p = t["prefix"]
-    shots = "".join(f'<img src="{p}img/shot-{lang}-{s}.png" alt="" loading="lazy" width="220" height="478">' for s in ["home","result","eye","stats"])
-    tests = "".join(f'<div class="test"><span class="n">{i:02d}</span><b>{n}</b><p>{d}</p></div>' for i,(n,d) in enumerate(t["tests"], 1))
-    ranks = "".join(f'<span class="rank"><i>{i}</i>{r}</span>' for i,r in enumerate(t["rk"], 1))
-    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in t["qa"])
-    ld = {"@context":"https://schema.org","@type":"MobileApplication","name":"Brain Jog","operatingSystem":"iOS, Android",
-          "applicationCategory":"GameApplication","description":t["desc"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
-          "url":SITE + ("de/" if lang=="de" else "")}
-    faqld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in t["qa"]]}
+# Only English and German have hand-written FAQs.
+FAQ = {
+    "en": ("FAQ", [
+        ("Is Brain Jog free?", "Yes. No account, no ads, no in-app purchases."),
+        ("Does everyone get the same test?", "Yes. A new daily test unlocks at midnight and it is identical for every player, so your score is directly comparable with your friends'."),
+        ("What is a good reaction time?", "Most people tap in 220–300 ms. Under 200 ms is exceptional; Brain Jog gives full points at 180 ms."),
+        ("Do you collect my data?", "No personal data. Your results stay on your device; only your anonymous daily total is sent so the app can show how many players you beat today. No tracking, no analytics."),
+    ]),
+    "de": ("Häufige Fragen", [
+        ("Ist Brain Jog kostenlos?", "Ja. Kein Konto, keine Werbung, keine In-App-Käufe."),
+        ("Bekommen alle denselben Test?", "Ja. Um Mitternacht startet ein neuer Tagestest, identisch für alle – dein Score ist direkt mit deinen Freunden vergleichbar."),
+        ("Was ist eine gute Reaktionszeit?", "Die meisten Menschen tippen nach 220–300 ms. Unter 200 ms ist außergewöhnlich; volle Punkte gibt es bei 180 ms."),
+        ("Sammelt ihr meine Daten?", "Keine personenbezogenen Daten. Deine Ergebnisse bleiben auf deinem Gerät; nur dein anonymer Tageswert wird gesendet, damit die App zeigen kann, wie viele Spieler du heute schlägst. Kein Tracking, keine Analyse."),
+    ]),
+}
+LEGAL = {"en": ("Privacy policy", "Support", "Legal notice"), "de": ("Datenschutz", "Support", "Impressum")}
+
+
+def path_for(code):
+    return "" if code == "en" else code.lower().replace("_", "-") + "/"
+
+
+def arb(code):
+    return json.load(open(os.path.join(APP, "lib", "l10n", f"app_{code}.arb")))
+
+
+def listing(code):
+    return json.load(open(os.path.join(APP, "store", "listings", f"{code}.json")))
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def page(code):
+    a, li = arb(code), listing(code)
+    bcp, _ = LANGS[code]
+    here = path_for(code)
+    p = "../" if here else ""
+    title = f"{li['name']} – {li['subtitle']}"
+    desc = li["playShortDescription"]
+    tests = [
+        (a["testReflex"], a["reflexHint"]), (a["testEye"], a["eyeHint"]),
+        (a["testTiming"], a["timingHint"].replace("{seconds}", "5.00")),
+        (a["testEstimate"], a["estimateHint"]), (a["testMemory"], a["memoryHint"]),
+    ]
+    ranks = [a["rankBot"], a["rankNpc"], a["rankHuman"], a["rankSharp"], a["rankSuperhuman"], a["rankLegend"]]
+    legal = LEGAL.get(code, LEGAL["en"])
+    faq_title, faq = FAQ.get(code, (None, []))
+
+    alternates = "".join(
+        f'<link rel="alternate" hreflang="{LANGS[c][0]}" href="{SITE}{path_for(c)}">' for c in LANGS)
+    alternates += f'<link rel="alternate" hreflang="x-default" href="{SITE}">'
+    options = "".join(
+        f'<option value="{p}{path_for(c)}"{" selected" if c == code else ""}>{esc(n)}</option>'
+        for c, (_, n) in LANGS.items())
+    test_rows = "".join(
+        f'<li><span class="n">{i:02d}</span><b>{esc(n)}</b><p>{esc(h)}</p></li>' for i, (n, h) in enumerate(tests, 1))
+    rank_rows = "".join(
+        f'<li><span>{esc(r)}</span><i>{RANK_RANGES[i]}</i></li>' for i, r in enumerate(ranks))
+    faq_html = ""
+    if faq:
+        faq_html = f'<h2>{esc(faq_title)}</h2>' + "".join(
+            f"<details><summary>{esc(q)}</summary><p>{esc(x)}</p></details>" for q, x in faq)
+    shots = "".join(
+        f'<img src="{p}img/s/{code}-{s}.jpg" alt="{esc(li["name"])}" width="300" height="652" loading="lazy">'
+        for s in ("home", "result", "eye"))
+    ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Brain Jog",
+          "operatingSystem": "iOS, Android", "applicationCategory": "GameApplication", "inLanguage": bcp,
+          "description": desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+          "url": SITE + here, "image": SITE + "img/og.png"}
+    ld_faq = ""
+    if faq:
+        ld_faq = '<script type="application/ld+json">' + json.dumps(
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in faq]},
+            ensure_ascii=False) + "</script>"
+    labels = {"daily": a["dailyNumber"], "next": a["nextIn"]}
+
     return f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t['title']}</title><meta name="description" content="{t['desc']}">
-<link rel="canonical" href="{SITE}{'de/' if lang=='de' else ''}">
-<link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="de" href="{SITE}de/"><link rel="alternate" hreflang="x-default" href="{SITE}">
-<meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:image" content="{SITE}img/og.png">
-<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="{p}img/favicon.png"><link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{p}style.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<script type="application/ld+json">{json.dumps(faqld, ensure_ascii=False)}</script>
+<html lang="{bcp}" dir="{'rtl' if code in RTL else 'ltr'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}{here}">{alternates}
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}img/og.png"><meta property="og:type" content="website">
+<meta property="og:locale" content="{bcp.replace('-', '_')}"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="{p}img/favicon.png">
+<link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png"><link rel="stylesheet" href="{p}style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{ld_faq}
 </head><body>
-<nav class="top"><div class="wrap"><a class="brand" href="{p or './'}"><img src="{p}img/icon-512.png" alt="">BRAIN JOG</a><span class="spacer"></span><a class="l" href="{t['langhref']}">{t['lang']}</a></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="{p or './'}"><img src="{p}img/icon-512.png" alt="" width="34" height="34">BRAIN JOG</a>
+<span class="spacer"></span><label class="lang"><span class="vh">Language</span><select onchange="location.href=this.value">{options}</select></label></div></nav>
 <main class="wrap">
-<section class="hero"><h1 class="logo">BRAIN<br>JOG<b>.</b></h1><p class="tag">{t['tag']}</p><p class="sub">{t['sub']}</p>
-<div class="badges"><a class="badge" data-store="ios" href="#"><span><small>{t['dl']}</small>App Store</span></a><a class="badge" data-store="android" href="#"><span><small>{t['gp']}</small>Google Play</span></a></div></section>
+<section class="hero">
+<div class="copy">
+<p class="kicker" id="daily" data-daily="{esc(labels['daily'])}" data-next="{esc(labels['next'])}">&nbsp;</p>
+<h1 class="logo">BRAIN<br>JOG<b>.</b></h1>
+<p class="tag">{esc(a['tagline'])}</p>
+<p class="sub">{esc(li['promotionalText'])}</p>
+<div class="badges"><a class="badge" data-store="ios" href="#">App Store</a><a class="badge" data-store="android" href="#">Google Play</a></div>
+</div>
+<div class="phone"><img src="{p}img/s/{code}-result.jpg" alt="{esc(a['yourScore'])}" width="300" height="652"></div>
+</section>
+<h2>{esc(a['howItWorks'])}</h2>
+<p class="lead">{esc(a['howItWorksBody'])}</p>
+<ol class="tests">{test_rows}</ol>
 <div class="shots">{shots}</div>
-<div class="tests">{tests}</div>
-<h2>{t['ranks']}</h2><div class="ranks">{ranks}</div>
-<h2>{t['faq']}</h2>{faq}
+<h2>{esc(a['yourScore'])}</h2>
+<ol class="ranks">{rank_rows}</ol>
+{faq_html}
+<section class="end"><p class="tag">{esc(a['tagline'])}</p>
+<div class="badges"><a class="badge" data-store="ios" href="#">App Store</a><a class="badge" data-store="android" href="#">Google Play</a></div></section>
 </main>
-<footer><div class="wrap"><a href="{p}privacy.html">{t['privacy']}</a><a href="{p}support.html">{t['support']}</a><a href="{p}impressum.html">{t['imprint']}</a><p>© 2026 Felix Florian Helleckes</p></div></footer>
-<script src="{p}links.js"></script>
+<footer><div class="wrap"><nav class="legal"><a href="{p}privacy.html">{esc(legal[0])}</a><a href="{p}support.html">{esc(legal[1])}</a><a href="{p}impressum.html">{esc(legal[2])}</a><a href="{p}press.html">Press</a></nav>
+<nav class="langs">{''.join(f'<a href="{p}{path_for(c)}" hreflang="{LANGS[c][0]}">{esc(n)}</a>' for c, (_, n) in LANGS.items())}</nav>
+<p>© 2026 Felix Florian Helleckes</p></div></footer>
+<script src="{p}links.js"></script><script src="{p}daily.js"></script>
 </body></html>
 """
 
-open(os.path.join(ROOT,"index.html"),"w").write(page("en"))
-open(os.path.join(ROOT,"de","index.html"),"w").write(page("de"))
-print("ok")
+
+def main():
+    for code in LANGS:
+        d = os.path.join(ROOT, path_for(code))
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w").write(page(code))
+    urls = [SITE + path_for(c) for c in LANGS] + [SITE + x for x in ("press.html", "privacy.html", "support.html", "impressum.html")]
+    open(os.path.join(ROOT, "sitemap.xml"), "w").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    print("ok", len(LANGS), "pages")
+
+
+if __name__ == "__main__":
+    main()

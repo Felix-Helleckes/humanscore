@@ -11,17 +11,38 @@ nav.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .brand img{width:34px;height:34px;border-radius:8px;border:1px solid var(--rule)}
 .spacer{flex:1}
 nav.top a.l{color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.hero{padding:56px 0 28px}
+.hero{padding:48px 0 24px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.phone{justify-self:center}}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin:0 0 18px;font-variant-numeric:tabular-nums}
+.phone img{display:block;width:300px;height:auto;border-radius:34px;border:6px solid var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lang select{font:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;background:transparent;border:2px solid var(--ink);border-radius:4px;padding:6px 8px;color:var(--ink)}
+.lead{font-size:19px;max-width:640px;margin:0 0 8px}
+ol.tests,ol.ranks{list-style:none;margin:16px 0 0;padding:0}
+ol.tests li{display:grid;grid-template-columns:52px 1fr;column-gap:8px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ol.tests li:first-child{border-top:3px solid var(--ink)}
+ol.tests .n{grid-row:span 2;color:var(--signal);font-weight:800;letter-spacing:.14em;font-size:14px;padding-top:3px}
+ol.tests b{text-transform:uppercase;letter-spacing:.12em;font-size:15px}
+ol.tests p{margin:0;color:var(--muted);font-size:15px}
+ol.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:3px solid var(--ink)}
+ol.ranks li{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}
+ol.ranks span{font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:15px}
+ol.ranks i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+ol.ranks li:last-child span{color:var(--signal)}
+.end{border-top:3px solid var(--ink);margin-top:64px;padding-top:28px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+footer .langs a{font-weight:500;color:var(--muted)}
 .logo{font-size:clamp(72px,17vw,168px);line-height:.84;font-weight:900;letter-spacing:-.045em;margin:0}
 .logo b{color:var(--signal)}
 .tag{font-size:clamp(20px,3.4vw,26px);font-weight:700;margin:26px 0 4px}
 .sub{color:var(--muted);margin:0 0 28px}
 .badges{display:flex;gap:12px;flex-wrap:wrap}
-.badge{display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:4px;padding:12px 22px;font-weight:800;letter-spacing:.04em}
+.badge{display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:4px;padding:15px 24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.badge:hover{background:var(--signal)}
 .badge small{display:block;font-weight:600;font-size:11px;line-height:1;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
 .badge span{line-height:1.15;text-align:left}
 .shots{display:flex;gap:16px;margin:44px 0;overflow-x:auto;padding-bottom:8px}
-.shots img{width:220px;border-radius:26px;border:4px solid var(--ink);flex:none}
+.shots img{width:220px;height:auto;border-radius:26px;border:4px solid var(--ink);flex:none}
 .tests{border-top:3px solid var(--ink);box-shadow:0 -6px 0 -4px var(--ink);margin:24px 0 8px}
 .test{display:grid;grid-template-columns:52px 1fr;column-gap:8px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .test .n{grid-row:span 2;color:var(--signal);font-weight:800;letter-spacing:.14em;font-size:14px;padding-top:3px}
