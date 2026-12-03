@@ -92,6 +92,13 @@ def page(code):
         f'<li><span class="n">{i:02d}</span><b>{esc(n)}</b><p>{esc(h)}</p></li>' for i, (n, h) in enumerate(tests, 1))
     rank_rows = "".join(
         f'<li><span>{esc(r)}</span><i>{RANK_RANGES[i]}</i></li>' for i, r in enumerate(ranks))
+    tests_html = ""
+    if code == "de":
+        tests_html = ('<h2>Jetzt im Browser testen</h2><p class="lead">Drei der fünf Tests kannst du ohne App ausprobieren:</p>'
+                      '<p><a href="reaktionstest.html">Reaktionstest</a> · <a href="farbtest.html">Farbtest</a> · <a href="gedaechtnistest.html">Gedächtnistest</a></p>')
+    elif code == "en":
+        tests_html = ('<h2>Try it in your browser</h2><p class="lead">Three of the five tests work without the app:</p>'
+                      '<p><a href="reaction-time-test.html">Reaction time test</a> · <a href="color-test.html">Color test</a> · <a href="memory-test.html">Memory test</a></p>')
     faq_html = ""
     if faq:
         faq_html = f'<h2>{esc(faq_title)}</h2>' + "".join(
@@ -142,6 +149,7 @@ def page(code):
 <div class="shots">{shots}</div>
 <h2>{esc(a['yourScore'])}</h2>
 <ol class="ranks">{rank_rows}</ol>
+{tests_html}
 {faq_html}
 <section class="end"><p class="tag">{esc(a['tagline'])}</p>
 <div class="badges"><a class="badge" data-store="ios" href="#">App Store</a><a class="badge" data-store="android" href="#">Google Play</a></div></section>
