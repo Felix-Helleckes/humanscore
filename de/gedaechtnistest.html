@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gedächtnistest – wie lange Folgen kannst du dir merken? | Brain Jog</title>
+<meta name="description" content="Kostenloser Gedächtnistest: Schau zu, wie die Felder aufleuchten, und tippe sie in derselben Reihenfolge. Jedes Level ein Schritt mehr. Wie weit kommst du?">
+<link rel="canonical" href="https://felix-helleckes.github.io/humanscore/de/gedaechtnistest.html">
+<link rel="alternate" hreflang="de" href="https://felix-helleckes.github.io/humanscore/de/gedaechtnistest.html">
+<link rel="alternate" hreflang="en" href="https://felix-helleckes.github.io/humanscore/memory-test.html">
+<link rel="alternate" hreflang="x-default" href="https://felix-helleckes.github.io/humanscore/memory-test.html">
+<meta property="og:title" content="Gedächtnistest – wie lange Folgen kannst du dir merken?"><meta property="og:description" content="Schau zu, tippe die Reihenfolge nach. Jedes Level ein Schritt mehr.">
+<meta property="og:image" content="https://felix-helleckes.github.io/humanscore/img/og.png"><meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Wie viele Schritte können sich Menschen meist merken?","acceptedAnswer":{"@type":"Answer","text":"Das Kurzzeitgedächtnis ist begrenzt: Viele schaffen etwa fünf bis neun Elemente hintereinander. Übung und Konzentration helfen."}},{"@type":"Question","name":"Wie merke ich mir längere Folgen?","acceptedAnswer":{"@type":"Answer","text":"Die Schritte in kleine Gruppen oder Formen bündeln, sie leise im Kopf benennen und beim Abspielen konzentriert auf das Raster schauen."}}]}</script>
+<style>
+.mt-wrap{border:3px solid var(--ink);border-radius:18px;padding:18px;margin:24px 0;background:var(--tile)}
+#mt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;aspect-ratio:1/1;max-width:380px;margin:0 auto}
+.mt-tile{border:3px solid var(--ink);border-radius:12px;background:var(--paper);cursor:pointer;padding:0;transition:background .12s}
+.mt-tile.on{background:var(--signal)}.mt-tile.ok{background:#2E9E5B}.mt-tile.bad{background:var(--ink)}
+#mt-info{text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:12px 0 0;min-height:1.2em}
+#mt-start{display:block;margin:18px auto 4px;font:inherit;font-weight:900;font-size:20px;padding:16px 28px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer}
+#mt-start[hidden]{display:none}
+.mt-res{text-align:center}.mt-res b{font-size:44px;display:block}
+.cta{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin:30px 0}
+.cta a.badge{background:var(--paper);color:var(--ink)}.cta p{margin:.3em 0}
+</style>
+</head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="../img/icon-512.png" alt="" width="34" height="34">BRAIN JOG</a><span class="spacer"></span><a class="l" href="../memory-test.html" hreflang="en">English</a></div></nav>
+<main class="wrap">
+<h1>Gedächtnistest: Folge nachtippen</h1>
+<p class="lead">Schau zu, wie die Felder aufleuchten, dann tippe sie in derselben Reihenfolge an. Jedes Level kommt ein Schritt dazu. Ein falscher Tipp beendet die Runde.</p>
+
+<div class="mt-wrap" id="mt" data-tile="Feld" data-watch="Zuschauen: {n} Schritte" data-your-turn="Jetzt du" data-again="Nochmal spielen"
+ data-r1="Außergewöhnliches Gedächtnis." data-r2="Sehr gut. Besser als die meisten." data-r3="Solide. Da, wo viele landen." data-r4="Aufgewärmt. Konzentrieren und nochmal.">
+<div id="mt-grid"></div>
+<p id="mt-info"></p>
+<button id="mt-start" type="button">Test starten</button>
+<div id="mt-result" class="mt-res" hidden>Gemerkte Folgenlänge<b class="mt-level"></b><p class="mt-rating"></p></div>
+</div>
+
+<section class="cta">
+<p><b>Gedächtnis ist einer von fünf Tests.</b> Brain Jog ist ein täglicher Gehirntest in 60 Sekunden: Reaktion, Farbsehen, Timing, Schätzen und Gedächtnis, ein Score bis 1000. Alle bekommen jeden Tag denselben Test, so kannst du dich mit Freunden vergleichen.</p>
+<div class="badges"><a class="badge" data-store="ios" href="https://apps.apple.com/de/app/id6841642332">App Store</a><a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.helleckes.humanscore&amp;hl=de">Google Play</a></div>
+</section>
+
+<h2>Was dieser Test misst</h2>
+<p>Er prüft dein Kurzzeit- oder Arbeitsgedächtnis für Positionen und Reihenfolgen: wie viele Schritte du gleichzeitig im Kopf behalten kannst. Das Kurzzeitgedächtnis ist begrenzt, viele schaffen etwa fünf bis neun Elemente hintereinander. Müdigkeit und Ablenkung senken die Zahl spürbar.</p>
+
+<h2>So merkst du dir längere Folgen</h2>
+<ul>
+<li><b>Bündeln.</b> Fasse die Schritte zu Paaren oder kleinen Formen zusammen, etwa eine Ecke und dann eine Linie.</li>
+<li><b>Leise benennen.</b> Die Positionen im Kopf aussprechen (oben links, Mitte, unten rechts) gibt dir einen zweiten Weg zum Merken.</li>
+<li><b>Am Raster bleiben.</b> Kurz wegschauen, während die Folge läuft, ist der häufigste Grund, die Reihenfolge zu verlieren.</li>
+</ul>
+<p>Weitere Tests: <a href="reaktionstest.html">Reaktionstest</a> · <a href="farbtest.html">Farbtest</a></p>
+</main>
+<footer><div class="wrap"><nav class="legal"><a href="../privacy.html">Datenschutz</a><a href="../support.html">Support</a><a href="../impressum.html">Impressum</a><a href="./">Brain Jog</a></nav>
+<p>© 2026 Felix Florian Helleckes</p></div></footer>
+<script src="../links.js"></script><script src="../memory-test.js"></script>
+</body></html>

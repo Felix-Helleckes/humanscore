@@ -68,6 +68,7 @@ def page(code):
     bcp, _ = LANGS[code]
     here = path_for(code)
     p = "../" if here else ""
+    mt_href, mt_label = ("gedaechtnistest.html", "Gedächtnistest") if code == "de" else (p + "memory-test.html", "Memory test")
     ct_href, ct_label = ("farbtest.html", "Farbtest") if code == "de" else (p + "color-test.html", "Color test")
     rt_href, rt_label = ("reaktionstest.html", "Reaktionstest") if code == "de" else (p + "reaction-time-test.html", "Reaction time test")
     title = f"{li['name']} – {li['subtitle']}"
@@ -145,7 +146,7 @@ def page(code):
 <section class="end"><p class="tag">{esc(a['tagline'])}</p>
 <div class="badges"><a class="badge" data-store="ios" href="#">App Store</a><a class="badge" data-store="android" href="#">Google Play</a></div></section>
 </main>
-<footer><div class="wrap"><nav class="legal"><a href="{p}privacy.html">{esc(legal[0])}</a><a href="{p}support.html">{esc(legal[1])}</a><a href="{p}impressum.html">{esc(legal[2])}</a><a href="{p}press.html">Press</a><a href="{rt_href}">{rt_label}</a><a href="{ct_href}">{ct_label}</a></nav>
+<footer><div class="wrap"><nav class="legal"><a href="{p}privacy.html">{esc(legal[0])}</a><a href="{p}support.html">{esc(legal[1])}</a><a href="{p}impressum.html">{esc(legal[2])}</a><a href="{p}press.html">Press</a><a href="{rt_href}">{rt_label}</a><a href="{ct_href}">{ct_label}</a><a href="{mt_href}">{mt_label}</a></nav>
 <nav class="langs">{''.join(f'<a href="{p}{path_for(c)}" hreflang="{LANGS[c][0]}">{esc(n)}</a>' for c, (_, n) in LANGS.items())}</nav>
 <p>© 2026 Felix Florian Helleckes</p></div></footer>
 <script src="{p}links.js"></script><script src="{p}daily.js"></script>
@@ -158,7 +159,7 @@ def main():
         d = os.path.join(ROOT, path_for(code))
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w").write(page(code))
-    urls = [SITE + path_for(c) for c in LANGS] + [SITE + x for x in ("press.html", "privacy.html", "support.html", "impressum.html", "reaction-time-test.html", "de/reaktionstest.html", "color-test.html", "de/farbtest.html")]
+    urls = [SITE + path_for(c) for c in LANGS] + [SITE + x for x in ("press.html", "privacy.html", "support.html", "impressum.html", "reaction-time-test.html", "de/reaktionstest.html", "color-test.html", "de/farbtest.html", "memory-test.html", "de/gedaechtnistest.html")]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")

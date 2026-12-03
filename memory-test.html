@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Test – how long a sequence can you remember? | Brain Jog</title>
+<meta name="description" content="Free memory test: watch the tiles light up, then tap them in the same order. One more step every level. How long a sequence can you remember?">
+<link rel="canonical" href="https://felix-helleckes.github.io/humanscore/memory-test.html">
+<link rel="alternate" hreflang="en" href="https://felix-helleckes.github.io/humanscore/memory-test.html">
+<link rel="alternate" hreflang="de" href="https://felix-helleckes.github.io/humanscore/de/gedaechtnistest.html">
+<link rel="alternate" hreflang="x-default" href="https://felix-helleckes.github.io/humanscore/memory-test.html">
+<meta property="og:title" content="Memory Test – how long a sequence can you remember?"><meta property="og:description" content="Watch the tiles, repeat the order. One more step every level.">
+<meta property="og:image" content="https://felix-helleckes.github.io/humanscore/img/og.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many steps can people usually remember?","acceptedAnswer":{"@type":"Answer","text":"Short-term memory is limited: many people manage somewhere around five to nine items in a row. Practice and focus help."}},{"@type":"Question","name":"How can I remember longer sequences?","acceptedAnswer":{"@type":"Answer","text":"Group the steps into small chunks or shapes, say them quietly in your head, and stay focused on the grid while it plays."}}]}</script>
+<style>
+.mt-wrap{border:3px solid var(--ink);border-radius:18px;padding:18px;margin:24px 0;background:var(--tile)}
+#mt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;aspect-ratio:1/1;max-width:380px;margin:0 auto}
+.mt-tile{border:3px solid var(--ink);border-radius:12px;background:var(--paper);cursor:pointer;padding:0;transition:background .12s}
+.mt-tile.on{background:var(--signal)}.mt-tile.ok{background:#2E9E5B}.mt-tile.bad{background:var(--ink)}
+#mt-info{text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:12px 0 0;min-height:1.2em}
+#mt-start{display:block;margin:18px auto 4px;font:inherit;font-weight:900;font-size:20px;padding:16px 28px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer}
+#mt-start[hidden]{display:none}
+.mt-res{text-align:center}.mt-res b{font-size:44px;display:block}
+.cta{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin:30px 0}
+.cta a.badge{background:var(--paper);color:var(--ink)}.cta p{margin:.3em 0}
+</style>
+</head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="img/icon-512.png" alt="" width="34" height="34">BRAIN JOG</a><span class="spacer"></span><a class="l" href="de/gedaechtnistest.html" hreflang="de">Deutsch</a></div></nav>
+<main class="wrap">
+<h1>Memory test: repeat the sequence</h1>
+<p class="lead">Watch the tiles light up, then tap them in the same order. Every level adds one step. One wrong tap ends the run.</p>
+
+<div class="mt-wrap" id="mt" data-tile="Tile" data-watch="Watch: {n} steps" data-your-turn="Your turn" data-again="Play again"
+ data-r1="Exceptional memory." data-r2="Very good. Better than most people." data-r3="Solid. Right where many people land." data-r4="Warm-up done. Focus and try again.">
+<div id="mt-grid"></div>
+<p id="mt-info"></p>
+<button id="mt-start" type="button">Start the test</button>
+<div id="mt-result" class="mt-res" hidden>Sequence length remembered<b class="mt-level"></b><p class="mt-rating"></p></div>
+</div>
+
+<section class="cta">
+<p><b>Memory is one of five tests.</b> Brain Jog is a 60-second daily brain test: reflex, color vision, timing, estimating and memory, one score out of 1000. Everyone gets the same test each day, so you can compare with friends.</p>
+<div class="badges"><a class="badge" data-store="ios" href="https://apps.apple.com/app/id6841642332">App Store</a><a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.helleckes.humanscore">Google Play</a></div>
+</section>
+
+<h2>What this test measures</h2>
+<p>It tests your short-term (working) memory for positions and order: how many steps you can hold in mind at once. Short-term memory is limited, and many people manage somewhere around five to nine items in a row. Tiredness and distraction lower the number noticeably.</p>
+
+<h2>How to remember longer sequences</h2>
+<ul>
+<li><b>Chunk it.</b> Group the steps into pairs or small shapes, like a corner and then a line.</li>
+<li><b>Say it quietly.</b> Naming the positions in your head (top left, middle, bottom right) gives you a second way to remember.</li>
+<li><b>Stay on the grid.</b> Looking away for a moment while it plays is the most common reason to lose the order.</li>
+</ul>
+<p>More tests: <a href="reaction-time-test.html">reaction time test</a> · <a href="color-test.html">color test</a></p>
+</main>
+<footer><div class="wrap"><nav class="legal"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><a href="impressum.html">Legal notice</a><a href="./">Brain Jog</a></nav>
+<p>© 2026 Felix Florian Helleckes</p></div></footer>
+<script src="links.js"></script><script src="memory-test.js"></script>
+</body></html>
