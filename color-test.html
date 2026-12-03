@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Test – find the different color | Brain Jog</title>
+<meta name="description" content="Free color test: find the tile with a slightly different shade. The grid grows and the difference shrinks every level. How far can your eyes go?">
+<link rel="canonical" href="https://felix-helleckes.github.io/humanscore/color-test.html">
+<link rel="alternate" hreflang="en" href="https://felix-helleckes.github.io/humanscore/color-test.html">
+<link rel="alternate" hreflang="de" href="https://felix-helleckes.github.io/humanscore/de/farbtest.html">
+<link rel="alternate" hreflang="x-default" href="https://felix-helleckes.github.io/humanscore/color-test.html">
+<meta property="og:title" content="Color Test – find the different color"><meta property="og:description" content="One tile has a slightly different shade. How many levels can you clear?">
+<meta property="og:image" content="https://felix-helleckes.github.io/humanscore/img/og.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a color blindness test?","acceptedAnswer":{"@type":"Answer","text":"No. It is a game that measures how small a difference in shade you can spot on your screen. Only an eye doctor can test for color vision deficiency."}},{"@type":"Question","name":"Why do my results change between devices?","acceptedAnswer":{"@type":"Answer","text":"Screen brightness, color calibration, night mode and blue-light filters all change how colors look. Compare results on the same screen."}}]}</script>
+<style>
+.ct-wrap{border:3px solid var(--ink);border-radius:18px;padding:18px;margin:24px 0;background:var(--tile)}
+#ct-grid{display:grid;gap:6px;aspect-ratio:1/1;max-width:440px;margin:0 auto}
+#ct-grid:empty{display:none}
+.ct-tile{border:0;border-radius:8px;cursor:pointer;min-height:0;padding:0;transition:transform .08s}
+.ct-tile:active{transform:scale(.96)}
+.ct-tile.ct-show{outline:4px solid var(--ink);outline-offset:-4px}
+#ct-info{text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:12px 0 0;min-height:1.2em}
+#ct-start{display:block;margin:18px auto;font:inherit;font-weight:900;font-size:20px;padding:16px 28px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer}
+#ct-start[hidden]{display:none}
+.ct-res{text-align:center}.ct-res b{font-size:44px;display:block}
+.cta{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin:30px 0}
+.cta a.badge{background:var(--paper);color:var(--ink)}.cta p{margin:.3em 0}
+</style>
+</head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="img/icon-512.png" alt="" width="34" height="34">BRAIN JOG</a><span class="spacer"></span><a class="l" href="de/farbtest.html" hreflang="de">Deutsch</a></div></nav>
+<main class="wrap">
+<h1>Color test: find the different shade</h1>
+<p class="lead">One tile has a slightly different color. Tap it. Every level adds tiles and makes the difference smaller. Three mistakes and the run is over.</p>
+
+<div class="ct-wrap" id="ct" data-status="Level {a} · {b} lives" data-tile="Color tile" data-again="Play again"
+ data-r1="Exceptional. You see differences most people miss." data-r2="Very sharp eyes." data-r3="Good. Right around average." data-r4="Warm-up done. Try again, brighter screen helps.">
+<div id="ct-grid" aria-live="polite"></div>
+<p id="ct-info"></p>
+<button id="ct-start" type="button">Start the test</button>
+<div id="ct-result" class="ct-res" hidden>Levels cleared<b class="ct-level"></b><p class="ct-rating"></p></div>
+</div>
+
+<section class="cta">
+<p><b>Color is one of five tests.</b> Brain Jog is a 60-second daily brain test: reflex, color vision, timing, estimating and memory, one score out of 1000. Everyone gets the same test each day, so you can compare with friends.</p>
+<div class="badges"><a class="badge" data-store="ios" href="https://apps.apple.com/app/id6841642332">App Store</a><a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.helleckes.humanscore">Google Play</a></div>
+</section>
+
+<h2>How the test works</h2>
+<p>Each level picks a random color and makes one tile a little lighter or darker. The grid starts at 2×2 and grows to 8×8, while the difference in lightness shrinks from very obvious to barely visible. Your result is the number of levels you clear before your third mistake.</p>
+
+<h2>Is this a color blindness test?</h2>
+<p>No. It measures how small a difference in shade you can spot on your screen, which is fun to compare, but it is not a medical test. If you suspect a color vision deficiency, an eye doctor or optician can test it properly.</p>
+
+<h2>Why results differ between screens</h2>
+<p>Brightness, color calibration, night mode and blue-light filters all change how colors look. Turn the brightness up, switch off the night filter and compare results on the same screen. Bright surroundings and reflections make it harder too.</p>
+
+<p>Also try the <a href="reaction-time-test.html">reaction time test</a>.</p>
+</main>
+<footer><div class="wrap"><nav class="legal"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><a href="impressum.html">Legal notice</a><a href="./">Brain Jog</a></nav>
+<p>© 2026 Felix Florian Helleckes</p></div></footer>
+<script src="links.js"></script><script src="color-test.js"></script>
+</body></html>

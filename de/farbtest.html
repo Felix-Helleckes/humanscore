@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farbtest – finde die andere Farbe | Brain Jog</title>
+<meta name="description" content="Kostenloser Farbtest: Finde die Kachel mit dem leicht anderen Farbton. Mit jedem Level mehr Kacheln und kleinere Unterschiede. Wie weit kommen deine Augen?">
+<link rel="canonical" href="https://felix-helleckes.github.io/humanscore/de/farbtest.html">
+<link rel="alternate" hreflang="de" href="https://felix-helleckes.github.io/humanscore/de/farbtest.html">
+<link rel="alternate" hreflang="en" href="https://felix-helleckes.github.io/humanscore/color-test.html">
+<link rel="alternate" hreflang="x-default" href="https://felix-helleckes.github.io/humanscore/color-test.html">
+<meta property="og:title" content="Farbtest – finde die andere Farbe"><meta property="og:description" content="Eine Kachel hat einen leicht anderen Farbton. Wie viele Level schaffst du?">
+<meta property="og:image" content="https://felix-helleckes.github.io/humanscore/img/og.png"><meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Ist das ein Farbenblindheitstest?","acceptedAnswer":{"@type":"Answer","text":"Nein. Es ist ein Spiel, das misst, wie kleine Farbunterschiede du auf deinem Bildschirm erkennst. Eine Farbsehschwäche kann nur eine Augenärztin oder ein Augenarzt testen."}},{"@type":"Question","name":"Warum sind meine Ergebnisse auf verschiedenen Geräten unterschiedlich?","acceptedAnswer":{"@type":"Answer","text":"Helligkeit, Farbkalibrierung, Nachtmodus und Blaulichtfilter verändern, wie Farben aussehen. Vergleiche Ergebnisse auf demselben Bildschirm."}}]}</script>
+<style>
+.ct-wrap{border:3px solid var(--ink);border-radius:18px;padding:18px;margin:24px 0;background:var(--tile)}
+#ct-grid{display:grid;gap:6px;aspect-ratio:1/1;max-width:440px;margin:0 auto}
+#ct-grid:empty{display:none}
+.ct-tile{border:0;border-radius:8px;cursor:pointer;min-height:0;padding:0;transition:transform .08s}
+.ct-tile:active{transform:scale(.96)}
+.ct-tile.ct-show{outline:4px solid var(--ink);outline-offset:-4px}
+#ct-info{text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:12px 0 0;min-height:1.2em}
+#ct-start{display:block;margin:18px auto;font:inherit;font-weight:900;font-size:20px;padding:16px 28px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer}
+#ct-start[hidden]{display:none}
+.ct-res{text-align:center}.ct-res b{font-size:44px;display:block}
+.cta{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin:30px 0}
+.cta a.badge{background:var(--paper);color:var(--ink)}.cta p{margin:.3em 0}
+</style>
+</head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="../img/icon-512.png" alt="" width="34" height="34">BRAIN JOG</a><span class="spacer"></span><a class="l" href="../color-test.html" hreflang="en">English</a></div></nav>
+<main class="wrap">
+<h1>Farbtest: finde den anderen Farbton</h1>
+<p class="lead">Eine Kachel hat eine leicht andere Farbe. Tippe sie an. Mit jedem Level kommen Kacheln dazu und der Unterschied wird kleiner. Nach drei Fehlern ist Schluss.</p>
+
+<div class="ct-wrap" id="ct" data-status="Level {a} · {b} Leben" data-tile="Farbkachel" data-again="Nochmal spielen"
+ data-r1="Außergewöhnlich. Du siehst Unterschiede, die den meisten entgehen." data-r2="Sehr scharfe Augen." data-r3="Gut. Ungefähr im Durchschnitt." data-r4="Aufgewärmt. Nochmal, ein hellerer Bildschirm hilft.">
+<div id="ct-grid" aria-live="polite"></div>
+<p id="ct-info"></p>
+<button id="ct-start" type="button">Test starten</button>
+<div id="ct-result" class="ct-res" hidden>Geschaffte Level<b class="ct-level"></b><p class="ct-rating"></p></div>
+</div>
+
+<section class="cta">
+<p><b>Farbe ist einer von fünf Tests.</b> Brain Jog ist ein täglicher Gehirntest in 60 Sekunden: Reaktion, Farbsehen, Timing, Schätzen und Gedächtnis, ein Score bis 1000. Alle bekommen jeden Tag denselben Test, so kannst du dich mit Freunden vergleichen.</p>
+<div class="badges"><a class="badge" data-store="ios" href="https://apps.apple.com/de/app/id6841642332">App Store</a><a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.helleckes.humanscore&amp;hl=de">Google Play</a></div>
+</section>
+
+<h2>So funktioniert der Test</h2>
+<p>Jedes Level wählt eine zufällige Farbe und macht eine Kachel etwas heller oder dunkler. Das Raster beginnt mit 2×2 und wächst bis 8×8, während der Helligkeitsunterschied von sehr deutlich bis kaum sichtbar schrumpft. Dein Ergebnis ist die Zahl der Level, die du vor dem dritten Fehler schaffst.</p>
+
+<h2>Ist das ein Farbenblindheitstest?</h2>
+<p>Nein. Er misst, wie kleine Farbunterschiede du auf deinem Bildschirm erkennst. Das macht Spaß zum Vergleichen, ist aber kein medizinischer Test. Wenn du eine Farbsehschwäche vermutest, kann eine Augenarztpraxis oder ein Optiker das richtig testen.</p>
+
+<h2>Warum sich Ergebnisse je nach Bildschirm unterscheiden</h2>
+<p>Helligkeit, Farbkalibrierung, Nachtmodus und Blaulichtfilter verändern, wie Farben aussehen. Stell die Helligkeit hoch, schalte den Nachtfilter aus und vergleiche auf demselben Bildschirm. Helle Umgebung und Spiegelungen machen es zusätzlich schwerer.</p>
+
+<p>Probier auch den <a href="reaktionstest.html">Reaktionstest</a>.</p>
+</main>
+<footer><div class="wrap"><nav class="legal"><a href="../privacy.html">Datenschutz</a><a href="../support.html">Support</a><a href="../impressum.html">Impressum</a><a href="./">Brain Jog</a></nav>
+<p>© 2026 Felix Florian Helleckes</p></div></footer>
+<script src="../links.js"></script><script src="../color-test.js"></script>
+</body></html>
