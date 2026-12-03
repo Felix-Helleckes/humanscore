@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reaction Time Test – how fast are you? | Brain Jog</title>
+<meta name="description" content="Free reaction time test: tap when the box turns green, five rounds, your average in milliseconds. See what a good reaction time is and how you compare.">
+<link rel="canonical" href="https://felix-helleckes.github.io/humanscore/reaction-time-test.html">
+<link rel="alternate" hreflang="en" href="https://felix-helleckes.github.io/humanscore/reaction-time-test.html">
+<link rel="alternate" hreflang="de" href="https://felix-helleckes.github.io/humanscore/de/reaktionstest.html">
+<link rel="alternate" hreflang="x-default" href="https://felix-helleckes.github.io/humanscore/reaction-time-test.html">
+<meta property="og:title" content="Reaction Time Test – how fast are you?"><meta property="og:description" content="Tap when it turns green. Five rounds, your average in milliseconds.">
+<meta property="og:image" content="https://felix-helleckes.github.io/humanscore/img/og.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good reaction time?","acceptedAnswer":{"@type":"Answer","text":"Most people tap in 220–300 ms in a visual test like this one. Under 200 ms is exceptional."}},{"@type":"Question","name":"Why is my result slower on some devices?","acceptedAnswer":{"@type":"Answer","text":"Screens, touch panels and mice add a few milliseconds of delay. Compare results on the same device."}},{"@type":"Question","name":"Can I improve my reaction time?","acceptedAnswer":{"@type":"Answer","text":"Sleep, focus and practice all help. Fatigue and distraction make you slower."}}]}</script>
+<style>
+.rt{user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;border:3px solid var(--ink);border-radius:18px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;margin:24px 0;background:var(--tile);outline:none}
+.rt .rt-big{font-size:44px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rt .rt-small{margin-top:8px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.rt.wait{background:#B3261E;color:#fff}.rt.wait .rt-small{color:#fde}
+.rt.go{background:#2E9E5B;color:#fff}
+.rt.early{background:var(--ink);color:var(--paper)}
+#rt-list{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums;font-weight:700}
+#rt-list li{border:2px solid var(--ink);border-radius:8px;padding:2px 10px}
+.rt-res{border-top:3px solid var(--ink);margin-top:20px;padding-top:12px}
+.rt-res .row{display:flex;gap:28px;flex-wrap:wrap}.rt-res b{font-size:28px;display:block}
+.cta{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin:30px 0}
+.cta a.badge{background:var(--paper);color:var(--ink)}
+.cta p{margin:.3em 0}
+</style>
+</head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="img/icon-512.png" alt="" width="34" height="34">BRAIN JOG</a><span class="spacer"></span><a class="l" href="de/reaktionstest.html" hreflang="de">Deutsch</a></div></nav>
+<main class="wrap">
+<h1>Reaction time test</h1>
+<p class="lead">Wait for green, then tap or click as fast as you can. Five rounds; you get your average and your best time in milliseconds.</p>
+
+<div id="rt" class="rt" tabindex="0" role="button" aria-live="polite"
+ data-start="Tap to start" data-wait="Wait for green…" data-go="TAP!" data-early="Too early!" data-tap-retry="Tap to try again"
+ data-next="Tap for the next round" data-round="Round {n}" data-again="Tap to play again"
+ data-r1="Exceptional. That's elite reflexes." data-r2="Very fast. Better than most people." data-r3="Normal. Right where most people are." data-r4="A bit slow. Tired? Try again.">
+<div class="rt-big">Tap to start</div><div class="rt-small">Space or Enter works too</div>
+</div>
+<ol id="rt-list" aria-label="Your times"></ol>
+<div id="rt-result" class="rt-res" hidden>
+<div class="row"><div>Average<b class="rt-avg"></b></div><div>Best<b class="rt-best"></b></div></div>
+<p class="rt-rating"></p>
+</div>
+
+<section class="cta">
+<p><b>Reflex is only one of five.</b> Brain Jog is a 60-second daily brain test: reflex, colour vision, timing, estimating and memory, one score out of 1000. Everyone gets the same test each day, so you can compare with friends.</p>
+<div class="badges"><a class="badge" data-store="ios" href="https://apps.apple.com/app/id6841642332">App Store</a><a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.helleckes.humanscore">Google Play</a></div>
+</section>
+
+<h2>What is a good reaction time?</h2>
+<p>In a visual test like this one, most people land between <b>220 and 300 ms</b>. Under 200 ms is exceptional. The fastest results come from rested, focused people on a fast screen; fatigue, distraction and slow devices all add time.</p>
+<ol class="ranks"><li><span>Exceptional</span><i>under 200 ms</i></li><li><span>Very fast</span><i>200–249 ms</i></li><li><span>Normal</span><i>250–299 ms</i></li><li><span>Slower</span><i>300 ms and more</i></li></ol>
+
+<h2>Why do results differ between devices?</h2>
+<p>Every screen, touch panel and mouse adds a few milliseconds before your tap is registered. A 120 Hz phone shows the green a little earlier than a 60 Hz monitor. Compare your results on the same device to see real progress.</p>
+
+<h2>How to get faster</h2>
+<ul>
+<li><b>Sleep.</b> Tiredness is the biggest single reason for slow reactions.</li>
+<li><b>Focus on the box,</b> not your finger. Rest your finger lightly on the screen or mouse.</li>
+<li><b>Practice briefly but often.</b> A few rounds a day beat one long session.</li>
+</ul>
+<p>Brain Jog's reflex test works the same way: three tries, and full points at 180 ms.</p>
+</main>
+<footer><div class="wrap"><nav class="legal"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><a href="impressum.html">Legal notice</a><a href="./">Brain Jog</a></nav>
+<p>© 2026 Felix Florian Helleckes</p></div></footer>
+<script src="links.js"></script><script src="reaction.js"></script>
+</body></html>

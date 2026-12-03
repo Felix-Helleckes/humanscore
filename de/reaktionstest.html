@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reaktionstest – wie schnell bist du? | Brain Jog</title>
+<meta name="description" content="Kostenloser Reaktionstest: Tippe, sobald das Feld grün wird. Fünf Runden, dein Durchschnitt in Millisekunden. Was eine gute Reaktionszeit ist und wo du stehst.">
+<link rel="canonical" href="https://felix-helleckes.github.io/humanscore/de/reaktionstest.html">
+<link rel="alternate" hreflang="de" href="https://felix-helleckes.github.io/humanscore/de/reaktionstest.html">
+<link rel="alternate" hreflang="en" href="https://felix-helleckes.github.io/humanscore/reaction-time-test.html">
+<link rel="alternate" hreflang="x-default" href="https://felix-helleckes.github.io/humanscore/reaction-time-test.html">
+<meta property="og:title" content="Reaktionstest – wie schnell bist du?"><meta property="og:description" content="Tippe, sobald es grün wird. Fünf Runden, dein Durchschnitt in Millisekunden.">
+<meta property="og:image" content="https://felix-helleckes.github.io/humanscore/img/og.png"><meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8"><link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Was ist eine gute Reaktionszeit?","acceptedAnswer":{"@type":"Answer","text":"Die meisten Menschen tippen in einem optischen Test wie diesem nach 220 bis 300 ms. Unter 200 ms ist außergewöhnlich."}},{"@type":"Question","name":"Warum bin ich auf manchen Geräten langsamer?","acceptedAnswer":{"@type":"Answer","text":"Bildschirm, Touch-Panel und Maus fügen ein paar Millisekunden Verzögerung hinzu. Vergleiche Ergebnisse auf demselben Gerät."}},{"@type":"Question","name":"Kann ich meine Reaktionszeit verbessern?","acceptedAnswer":{"@type":"Answer","text":"Schlaf, Konzentration und Übung helfen. Müdigkeit und Ablenkung machen langsamer."}}]}</script>
+<style>
+.rt{user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;border:3px solid var(--ink);border-radius:18px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;margin:24px 0;background:var(--tile);outline:none}
+.rt .rt-big{font-size:44px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rt .rt-small{margin-top:8px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.rt.wait{background:#B3261E;color:#fff}.rt.wait .rt-small{color:#fde}
+.rt.go{background:#2E9E5B;color:#fff}
+.rt.early{background:var(--ink);color:var(--paper)}
+#rt-list{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums;font-weight:700}
+#rt-list li{border:2px solid var(--ink);border-radius:8px;padding:2px 10px}
+.rt-res{border-top:3px solid var(--ink);margin-top:20px;padding-top:12px}
+.rt-res .row{display:flex;gap:28px;flex-wrap:wrap}.rt-res b{font-size:28px;display:block}
+.cta{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin:30px 0}
+.cta a.badge{background:var(--paper);color:var(--ink)}
+.cta p{margin:.3em 0}
+</style>
+</head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="../img/icon-512.png" alt="" width="34" height="34">BRAIN JOG</a><span class="spacer"></span><a class="l" href="../reaction-time-test.html" hreflang="en">English</a></div></nav>
+<main class="wrap">
+<h1>Reaktionstest</h1>
+<p class="lead">Warte auf Grün, dann tippe oder klicke so schnell du kannst. Fünf Runden; am Ende siehst du deinen Durchschnitt und deine Bestzeit in Millisekunden.</p>
+
+<div id="rt" class="rt" tabindex="0" role="button" aria-live="polite"
+ data-start="Tippen zum Starten" data-wait="Warte auf Grün …" data-go="JETZT!" data-early="Zu früh!" data-tap-retry="Tippen für neuen Versuch"
+ data-next="Tippen für die nächste Runde" data-round="Runde {n}" data-again="Tippen für eine neue Runde"
+ data-r1="Außergewöhnlich. Das sind Profi-Reflexe." data-r2="Sehr schnell. Schneller als die meisten." data-r3="Normal. Genau da, wo die meisten liegen." data-r4="Etwas langsam. Müde? Versuch es nochmal.">
+<div class="rt-big">Tippen zum Starten</div><div class="rt-small">Leertaste oder Enter geht auch</div>
+</div>
+<ol id="rt-list" aria-label="Deine Zeiten"></ol>
+<div id="rt-result" class="rt-res" hidden>
+<div class="row"><div>Durchschnitt<b class="rt-avg"></b></div><div>Bestzeit<b class="rt-best"></b></div></div>
+<p class="rt-rating"></p>
+</div>
+
+<section class="cta">
+<p><b>Reaktion ist nur einer von fünf Tests.</b> Brain Jog ist ein täglicher Gehirntest in 60 Sekunden: Reaktion, Farbsehen, Timing, Schätzen und Gedächtnis, ein Score bis 1000. Alle bekommen jeden Tag denselben Test, so kannst du dich mit Freunden vergleichen.</p>
+<div class="badges"><a class="badge" data-store="ios" href="https://apps.apple.com/de/app/id6841642332">App Store</a><a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.helleckes.humanscore&amp;hl=de">Google Play</a></div>
+</section>
+
+<h2>Was ist eine gute Reaktionszeit?</h2>
+<p>In einem optischen Test wie diesem liegen die meisten Menschen zwischen <b>220 und 300 ms</b>. Unter 200 ms ist außergewöhnlich. Am schnellsten sind ausgeruhte, konzentrierte Menschen an einem schnellen Bildschirm; Müdigkeit, Ablenkung und langsame Geräte kosten Zeit.</p>
+<ol class="ranks"><li><span>Außergewöhnlich</span><i>unter 200 ms</i></li><li><span>Sehr schnell</span><i>200–249 ms</i></li><li><span>Normal</span><i>250–299 ms</i></li><li><span>Langsamer</span><i>ab 300 ms</i></li></ol>
+
+<h2>Warum unterscheiden sich die Ergebnisse je nach Gerät?</h2>
+<p>Jeder Bildschirm, jedes Touch-Panel und jede Maus braucht ein paar Millisekunden, bis dein Tippen ankommt. Ein 120-Hz-Handy zeigt das Grün etwas früher als ein 60-Hz-Monitor. Vergleiche deine Ergebnisse auf demselben Gerät, um echte Fortschritte zu sehen.</p>
+
+<h2>So wirst du schneller</h2>
+<ul>
+<li><b>Schlafen.</b> Müdigkeit ist der größte einzelne Grund für langsame Reaktionen.</li>
+<li><b>Aufs Feld schauen,</b> nicht auf den Finger. Den Finger locker auf Display oder Maus legen.</li>
+<li><b>Kurz, aber oft üben.</b> Ein paar Runden am Tag bringen mehr als eine lange Sitzung.</li>
+</ul>
+<p>Der Reaktionstest in Brain Jog funktioniert genauso: drei Versuche, volle Punkte bei 180 ms.</p>
+</main>
+<footer><div class="wrap"><nav class="legal"><a href="../privacy.html">Datenschutz</a><a href="../support.html">Support</a><a href="../impressum.html">Impressum</a><a href="./">Brain Jog</a></nav>
+<p>© 2026 Felix Florian Helleckes</p></div></footer>
+<script src="../links.js"></script><script src="../reaction.js"></script>
+</body></html>
