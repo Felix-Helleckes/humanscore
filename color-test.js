@@ -50,6 +50,7 @@
     start.hidden = false;
     start.textContent = t.again;
     info.textContent = '';
+    if (window.BJChallenge) window.BJChallenge.done(level);
     try { localStorage.setItem('bj-ct-best', String(Math.max(level, +(localStorage.getItem('bj-ct-best') || 0)))); } catch (e) {}
   }
 

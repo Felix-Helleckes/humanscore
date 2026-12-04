@@ -44,6 +44,7 @@
     result.querySelector('.rt-avg').textContent = avg + ' ms';
     result.querySelector('.rt-best').textContent = best + ' ms';
     result.querySelector('.rt-rating').textContent = rating(avg);
+    if (window.BJChallenge) window.BJChallenge.done(avg);
     try { localStorage.setItem('bj-rt-best', String(Math.min(best, +(localStorage.getItem('bj-rt-best') || 9999)))); } catch (e) {}
   }
 

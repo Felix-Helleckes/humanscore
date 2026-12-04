@@ -63,3 +63,11 @@ footer a{color:var(--ink);margin-right:18px;font-weight:700}
 .card{border:3px solid var(--ink);padding:28px;margin:40px auto;max-width:520px}
 .big{font-size:112px;font-weight:900;line-height:.9;letter-spacing:-.05em;margin:8px 0;font-variant-numeric:tabular-nums}
 .grid{font-size:32px;letter-spacing:4px}
+
+/* challenge links (challenge.js) */
+.bj-ch-banner{background:var(--signal);color:#fff;font-weight:800;border-radius:14px;padding:12px 16px;margin:18px 0 0}
+.bj-ch{margin-top:14px}
+.bj-ch-verdict{font-weight:800;font-size:20px;margin:.2em 0 .6em}
+.bj-ch-verdict.win{color:#2E9E5B}
+.bj-ch-btn{font:inherit;font-weight:800;background:var(--ink);color:var(--paper);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.bj-ch-note{color:var(--muted);font-size:15px;margin:.5em 0 0;word-break:break-all}

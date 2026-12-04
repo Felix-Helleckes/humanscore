@@ -58,6 +58,7 @@
     start.hidden = false;
     start.textContent = t.again;
     info.textContent = '';
+    if (window.BJChallenge) window.BJChallenge.done(level);
     try { localStorage.setItem('bj-mt-best', String(Math.max(level, +(localStorage.getItem('bj-mt-best') || 0)))); } catch (e) {}
   }
 
